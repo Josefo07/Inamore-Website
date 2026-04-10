@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
-import { solitarios, argollas, WHATSAPP_URL } from "@/lib/products";
+import { solitarios, argollas, WHATSAPP_URL, MAPS_URL } from "@/lib/products";
 
 function WhatsAppIcon({ size = 18 }: { size?: number }) {
   return (
@@ -35,19 +35,18 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
+        <div className="relative z-10 text-center" style={{ padding: "80px 24px 0", maxWidth: "896px", margin: "0 auto" }}>
           {/* Tag */}
           <p
-            className="text-xs tracking-[0.3em] uppercase mb-8 font-medium"
-            style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}
+            className="text-xs font-medium"
+            style={{ color: "var(--gold)", fontFamily: "var(--font-sans)", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "32px" }}
           >
             Joyería · Monterrey, México
           </p>
 
           {/* Main headline */}
           <h1
-            className="text-5xl md:text-7xl lg:text-8xl font-light text-white leading-none mb-6"
-            style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.01em" }}
+            style={{ fontSize: "clamp(48px, 7vw, 96px)", fontWeight: 300, color: "white", lineHeight: 1, marginBottom: "24px", fontFamily: "var(--font-heading)", letterSpacing: "-0.01em" }}
           >
             El anillo que<br />
             <em className="not-italic" style={{ color: "var(--gold)" }}>eterniza</em>{" "}
@@ -55,13 +54,12 @@ export default function HomePage() {
           </h1>
 
           <p
-            className="text-base md:text-lg font-light mt-6 mb-12 max-w-lg mx-auto leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.6)", fontFamily: "var(--font-sans)" }}
+            style={{ fontSize: "16px", fontWeight: 300, marginTop: "24px", marginBottom: "48px", maxWidth: "512px", margin: "24px auto 48px", lineHeight: 1.7, color: "rgba(255,255,255,0.6)", fontFamily: "var(--font-sans)" }}
           >
             Solitarios y argollas de matrimonio elaborados en oro. Ven a nuestra boutique en Cumbres, Monterrey.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -91,67 +89,64 @@ export default function HomePage() {
       </section>
 
       {/* ── CATEGORY CARDS ───────────────────────────────────────── */}
-      <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs tracking-[0.25em] uppercase mb-3 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      <section style={{ padding: "80px 24px", maxWidth: "1280px", margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: "56px" }}>
+          <p style={{ fontSize: "11px", letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
             Nuestras colecciones
           </p>
-          <h2 className="text-4xl md:text-5xl font-light" style={{ color: "var(--dark)", fontFamily: "var(--font-heading)" }}>
+          <h2 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, color: "var(--dark)", fontFamily: "var(--font-heading)" }}>
             Para cada momento
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "24px" }}>
           {/* Solitarios */}
-          <Link href="/solitarios" className="group relative overflow-hidden" style={{ minHeight: "420px" }}>
+          <Link href="/solitarios" className="group relative overflow-hidden" style={{ minHeight: "420px", display: "block" }}>
             <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #F5F0EA 0%, #EDE5D8 100%)" }} />
-            <div className="relative h-full flex flex-col justify-between p-10" style={{ minHeight: "420px" }}>
+            <div className="relative h-full flex flex-col justify-between" style={{ padding: "40px", minHeight: "420px" }}>
               <div>
-                <p className="text-xs tracking-widest uppercase font-semibold mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 600, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Colección
                 </p>
-                <h3 className="text-4xl md:text-5xl font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+                <h3 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
                   Solitarios
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed max-w-xs" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ marginTop: "12px", fontSize: "14px", lineHeight: 1.7, maxWidth: "280px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
                   Anillos de compromiso con piedra central. El símbolo eterno de una promesa.
                 </p>
               </div>
-              <div className="flex items-center gap-3 mt-8">
-                <span className="text-sm font-semibold tracking-wider" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "32px" }}>
+                <span style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Ver colección
                 </span>
                 <div
-                  className="h-px flex-1 max-w-16 transition-all duration-300 group-hover:max-w-24"
-                  style={{ background: "var(--gold)" }}
+                  className="h-px transition-all duration-300 group-hover:max-w-24"
+                  style={{ background: "var(--gold)", height: "1px", width: "64px" }}
                 />
               </div>
             </div>
           </Link>
 
           {/* Argollas */}
-          <Link href="/argollas" className="group relative overflow-hidden" style={{ minHeight: "420px" }}>
+          <Link href="/argollas" className="group relative overflow-hidden" style={{ minHeight: "420px", display: "block" }}>
             <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #1A1A1A 0%, #2a2015 100%)" }} />
-            <div className="relative h-full flex flex-col justify-between p-10" style={{ minHeight: "420px" }}>
+            <div className="relative h-full flex flex-col justify-between" style={{ padding: "40px", minHeight: "420px" }}>
               <div>
-                <p className="text-xs tracking-widest uppercase font-semibold mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 600, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Colección
                 </p>
-                <h3 className="text-4xl md:text-5xl font-light text-white" style={{ fontFamily: "var(--font-heading)" }}>
+                <h3 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "white" }}>
                   Argollas de<br />Matrimonio
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed max-w-xs" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ marginTop: "12px", fontSize: "14px", lineHeight: 1.7, maxWidth: "280px", color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)" }}>
                   Argollas, churumbelas y bandas en oro. Unidos por siempre.
                 </p>
               </div>
-              <div className="flex items-center gap-3 mt-8">
-                <span className="text-sm font-semibold tracking-wider" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "32px" }}>
+                <span style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Ver colección
                 </span>
-                <div
-                  className="h-px flex-1 max-w-16 transition-all duration-300 group-hover:max-w-24"
-                  style={{ background: "var(--gold)" }}
-                />
+                <div style={{ background: "var(--gold)", height: "1px", width: "64px" }} />
               </div>
             </div>
           </Link>
@@ -159,29 +154,29 @@ export default function HomePage() {
       </section>
 
       {/* ── FEATURED SOLITARIOS ──────────────────────────────────── */}
-      <section className="py-16 px-6 lg:px-12" style={{ background: "var(--warm-gray)" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-end justify-between mb-12">
+      <section style={{ padding: "64px 24px", background: "var(--warm-gray)" }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "48px" }}>
             <div>
-              <p className="text-xs tracking-[0.25em] uppercase mb-2 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <p style={{ fontSize: "11px", letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "8px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                 Anillos de compromiso
               </p>
-              <h2 className="text-3xl md:text-4xl font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+              <h2 style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
                 Solitarios
               </h2>
             </div>
-            <Link href="/solitarios" className="hidden md:inline btn-outline-gold">
+            <Link href="/solitarios" className="btn-outline-gold" style={{ display: "none" }}>
               Ver todos
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "24px" }}>
             {featuredSolitarios.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
 
-          <div className="mt-8 text-center md:hidden">
+          <div style={{ marginTop: "32px", textAlign: "center" }}>
             <Link href="/solitarios" className="btn-outline-gold">
               Ver todos los solitarios
             </Link>
@@ -190,29 +185,29 @@ export default function HomePage() {
       </section>
 
       {/* ── FEATURED ARGOLLAS ────────────────────────────────────── */}
-      <section className="py-16 px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-end justify-between mb-12">
+      <section style={{ padding: "64px 24px" }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "48px" }}>
             <div>
-              <p className="text-xs tracking-[0.25em] uppercase mb-2 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <p style={{ fontSize: "11px", letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "8px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                 Para el gran día
               </p>
-              <h2 className="text-3xl md:text-4xl font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+              <h2 style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
                 Argollas de Matrimonio
               </h2>
             </div>
-            <Link href="/argollas" className="hidden md:inline btn-outline-gold">
+            <Link href="/argollas" className="btn-outline-gold" style={{ display: "none" }}>
               Ver todas
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "24px" }}>
             {featuredArgollas.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
 
-          <div className="mt-8 text-center md:hidden">
+          <div style={{ marginTop: "32px", textAlign: "center" }}>
             <Link href="/argollas" className="btn-outline-gold">
               Ver todas las argollas
             </Link>
@@ -221,39 +216,39 @@ export default function HomePage() {
       </section>
 
       {/* ── WHY US STRIP ─────────────────────────────────────────── */}
-      <section className="py-16 px-6 lg:px-12" style={{ background: "var(--dark)" }}>
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+      <section style={{ padding: "64px 24px", background: "var(--dark)" }}>
+        <div style={{ maxWidth: "1024px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "40px", textAlign: "center" }}>
           {[
             { icon: "✦", title: "Oro genuino", desc: "Todas nuestras piezas son elaboradas en oro 14k y 18k. Calidad certificada." },
             { icon: "◆", title: "Asesoría personalizada", desc: "Te ayudamos a elegir el anillo perfecto según tu presupuesto y estilo." },
             { icon: "❖", title: "Visítanos en Monterrey", desc: "Boutique en Cumbres, Monterrey. Atención sin cita previa o por WhatsApp." },
           ].map(({ icon, title, desc }) => (
             <div key={title}>
-              <div className="text-2xl mb-4" style={{ color: "var(--gold)" }}>{icon}</div>
-              <h3 className="text-xl font-light mb-3 text-white" style={{ fontFamily: "var(--font-heading)" }}>{title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>{desc}</p>
+              <div style={{ fontSize: "24px", marginBottom: "16px", color: "var(--gold)" }}>{icon}</div>
+              <h3 style={{ fontSize: "20px", fontWeight: 300, marginBottom: "12px", color: "white", fontFamily: "var(--font-heading)" }}>{title}</h3>
+              <p style={{ fontSize: "14px", lineHeight: 1.7, color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── VISIT CTA ────────────────────────────────────────────── */}
-      <section className="py-20 px-6 lg:px-12 text-center" style={{ background: "var(--warm-gray)" }}>
-        <div className="max-w-2xl mx-auto">
-          <p className="text-xs tracking-[0.3em] uppercase mb-4 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      <section style={{ padding: "80px 24px", textAlign: "center", background: "var(--warm-gray)" }}>
+        <div style={{ maxWidth: "672px", margin: "0 auto" }}>
+          <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "16px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
             Estamos en Monterrey
           </p>
-          <h2 className="text-4xl md:text-5xl font-light mb-4" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+          <h2 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, marginBottom: "16px", fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
             Ven a conocernos
           </h2>
-          <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+          <p style={{ fontSize: "14px", lineHeight: 1.7, marginBottom: "8px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
             Av Paseo de los Leones 2737-Local 7, Cumbres 3er Sector, Monterrey, N.L.
           </p>
-          <p className="text-sm mb-10" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
-            Lun – Sáb 10:00–20:00 &nbsp;|&nbsp; Dom 11:00–18:00
+          <p style={{ fontSize: "14px", marginBottom: "40px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+            Lun – Vie 10:30–18:00 &nbsp;|&nbsp; Sáb 11:00–16:00 &nbsp;|&nbsp; Dom Cerrado
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -264,7 +259,7 @@ export default function HomePage() {
               Escribir por WhatsApp
             </a>
             <a
-              href="https://maps.google.com/?q=Av+Paseo+de+los+Leones+2737+Local+7+Cumbres+Monterrey"
+              href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline-gold"

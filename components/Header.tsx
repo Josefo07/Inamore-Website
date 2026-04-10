@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
@@ -24,6 +25,8 @@ function WhatsAppIcon() {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -31,23 +34,26 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On interior pages, always show solid white header
+  const solid = !isHome || scrolled;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        solid
+          ? "bg-white/97 backdrop-blur-md border-b border-gray-100 shadow-sm"
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 40px", height: "80px", display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
         {/* Logo */}
-        <Link href="/" className="flex items-center flex-shrink-0">
+        <Link href="/" style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
           <Image
             src="/images/logos/logo-dark.svg"
             alt="InAmore"
-            width={180}
-            height={56}
-            className="h-10 w-auto"
+            width={240}
+            height={74}
+            style={{ height: "52px", width: "auto" }}
             priority
           />
         </Link>

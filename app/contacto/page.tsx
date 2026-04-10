@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { WHATSAPP_URL } from "@/lib/products";
+import { WHATSAPP_URL, MAPS_URL } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Contacto | InAmore Joyería Monterrey",
@@ -77,7 +77,7 @@ export default function ContactoPage() {
                   64610 Monterrey, Nuevo León
                 </p>
                 <a
-                  href="https://maps.google.com/?q=Av+Paseo+de+los+Leones+2737+Local+7+Cumbres+Monterrey"
+                  href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-xs font-semibold tracking-wider"
@@ -94,9 +94,9 @@ export default function ContactoPage() {
                 </p>
                 <div className="space-y-1" style={{ fontFamily: "var(--font-sans)" }}>
                   {[
-                    ["Lunes – Viernes", "10:00 – 20:00"],
-                    ["Sábado", "10:00 – 20:00"],
-                    ["Domingo", "11:00 – 18:00"],
+                    ["Lunes – Viernes", "10:30 – 18:00"],
+                    ["Sábado", "11:00 – 16:00"],
+                    ["Domingo", "Cerrado"],
                   ].map(([day, hours]) => (
                     <div key={day} className="flex justify-between max-w-xs text-sm">
                       <span style={{ color: "var(--dark)" }}>{day}</span>

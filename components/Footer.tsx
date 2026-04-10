@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
-import { WHATSAPP_URL } from "@/lib/products";
+import { WHATSAPP_URL, MAPS_URL } from "@/lib/products";
 
 function WhatsAppIcon({ size = 14 }: { size?: number }) {
   return (
@@ -21,9 +21,9 @@ export default function Footer() {
             <Image
               src="/images/logos/logo-light.svg"
               alt="InAmore"
-              width={180}
-              height={56}
-              className="h-10 w-auto mb-5"
+              width={240}
+              height={74}
+              style={{ height: "52px", width: "auto", marginBottom: "20px" }}
             />
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
               Joyería fina en Monterrey. Anillos de compromiso, argollas de matrimonio y churumbelas elaboradas en oro.
@@ -75,7 +75,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://maps.google.com/?q=Av+Paseo+de+los+Leones+2737+Local+7+Monterrey"
+                  href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 text-sm"
@@ -91,8 +91,9 @@ export default function Footer() {
             <div className="mt-6">
               <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>Horario</p>
               <p className="text-sm" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
-                Lun – Sáb: 10:00 – 20:00<br />
-                Dom: 11:00 – 18:00
+                Lun – Vie: 10:30 – 18:00<br />
+                Sáb: 11:00 – 16:00<br />
+                Dom: Cerrado
               </p>
             </div>
           </div>

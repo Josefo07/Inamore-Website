@@ -23,67 +23,57 @@ export default function SolitariosPage() {
       <Header />
 
       {/* Page Header */}
-      <div
-        className="pt-36 pb-16 px-6 text-center"
-        style={{ background: "var(--warm-gray)" }}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase mb-3 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      <div style={{ paddingTop: "140px", paddingBottom: "60px", paddingLeft: "24px", paddingRight: "24px", textAlign: "center", background: "var(--warm-gray)" }}>
+        <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
           Anillos de compromiso
         </p>
-        <h1 className="text-5xl md:text-6xl font-light mb-4" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+        <h1 style={{ fontSize: "clamp(40px, 6vw, 64px)", fontWeight: 300, marginBottom: "16px", fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.1 }}>
           Solitarios
         </h1>
-        <p className="text-sm max-w-md mx-auto leading-relaxed" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+        <p style={{ fontSize: "14px", maxWidth: "420px", margin: "0 auto", lineHeight: 1.7, color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
           El anillo perfecto para el momento más importante. Elaborados en oro con piedra central, disponibles en diferentes estilos y quilates.
         </p>
-        <div className="mt-2 text-xs" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+        <p style={{ marginTop: "8px", fontSize: "12px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
           {solitarios.length} modelos disponibles
-        </div>
+        </p>
       </div>
 
       {/* Divider */}
-      <div className="px-6 lg:px-12 max-w-7xl mx-auto py-2">
+      <div style={{ padding: "8px 40px", maxWidth: "1280px", margin: "0 auto" }}>
         <div className="divider-gold">
-          <span className="text-xs tracking-widest" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>✦</span>
+          <span style={{ fontSize: "12px", letterSpacing: "0.2em", color: "var(--gold)" }}>✦</span>
         </div>
       </div>
 
       {/* Product Grid */}
-      <section className="py-12 px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto">
-          {/* En existencia note */}
-          <div className="mb-8 flex items-center gap-3">
-            <span className="badge-stock">En existencia</span>
-            <span className="text-xs" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
-              = disponible para entrega inmediata en tienda
-            </span>
-          </div>
+      <section style={{ padding: "40px 40px 60px", maxWidth: "1280px", margin: "0 auto" }}>
+        {/* Producto de Línea note */}
+        <div style={{ marginBottom: "28px", display: "flex", alignItems: "center", gap: "12px" }}>
+          <span className="badge-stock">Producto de Línea</span>
+          <span style={{ fontSize: "12px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+            = disponible para entrega inmediata en tienda
+          </span>
+        </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-            {solitarios.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "28px" }}>
+          {solitarios.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
         </div>
       </section>
 
       {/* CTA Strip */}
-      <section className="py-16 px-6 text-center" style={{ background: "var(--dark)" }}>
-        <p className="text-xs tracking-[0.3em] uppercase mb-3 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      <section style={{ padding: "64px 24px", textAlign: "center", background: "var(--dark)" }}>
+        <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
           ¿No encuentras lo que buscas?
         </p>
-        <h2 className="text-3xl font-light text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 style={{ fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 300, color: "white", marginBottom: "16px", fontFamily: "var(--font-heading)" }}>
           Te ayudamos a encontrar el anillo perfecto
         </h2>
-        <p className="text-sm mb-8 max-w-md mx-auto" style={{ color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)" }}>
-          Contáctanos por WhatsApp o visítanos en nuestra boutique en Cumbres, Monterrey. Sin compromiso.
+        <p style={{ fontSize: "14px", marginBottom: "32px", maxWidth: "400px", margin: "0 auto 32px", lineHeight: 1.7, color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
+          Contáctanos por WhatsApp o visítanos en Cumbres, Monterrey. Sin compromiso.
         </p>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-whatsapp"
-        >
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
           <WhatsAppIcon />
           Hablar con un asesor
         </a>
