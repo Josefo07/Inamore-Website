@@ -21,67 +21,63 @@ export default function ContactoPage() {
     <>
       <Header />
 
-      {/* Header */}
-      <div
-        className="pt-36 pb-16 px-6 text-center"
-        style={{ background: "var(--warm-gray)" }}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase mb-3 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      {/* ── HERO ────────────────────────────────────────────── */}
+      <div style={{ paddingTop: "140px", paddingBottom: "64px", paddingLeft: "24px", paddingRight: "24px", textAlign: "center", background: "var(--warm-gray)" }}>
+        <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
           Estamos aquí para ti
         </p>
-        <h1 className="text-5xl md:text-6xl font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+        <h1 style={{ fontSize: "clamp(40px, 6vw, 64px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.1 }}>
           Contacto
         </h1>
       </div>
 
-      {/* Contact Info + Map */}
-      <section className="py-16 px-6 lg:px-12">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+      {/* ── CONTACT INFO + MAP ──────────────────────────────── */}
+      <section style={{ padding: "64px 24px" }}>
+        <div style={{ maxWidth: "1024px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "64px", alignItems: "start" }}>
 
-          {/* Info */}
+          {/* Left: Info */}
           <div>
-            <h2 className="text-3xl font-light mb-8" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+            <h2 style={{ fontSize: "clamp(24px, 3vw, 32px)", fontWeight: 300, marginBottom: "40px", fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
               Visítanos o escríbenos
             </h2>
 
-            <div className="space-y-8">
+            <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
+
               {/* WhatsApp */}
               <div>
-                <p className="text-xs tracking-widest uppercase font-semibold mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   WhatsApp
                 </p>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg font-light link-gold"
-                  style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}
+                  style={{ fontSize: "22px", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", textDecoration: "none" }}
                 >
                   +52 811 678 7567
                 </a>
-                <p className="text-sm mt-1" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "13px", marginTop: "4px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
                   Respondemos en minutos
                 </p>
               </div>
 
               {/* Dirección */}
               <div>
-                <p className="text-xs tracking-widest uppercase font-semibold mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Ubicación
                 </p>
-                <p className="text-lg font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+                <p style={{ fontSize: "18px", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.4 }}>
                   Av Paseo de los Leones 2737<br />
                   Local 7, Cumbres 3er Sector
                 </p>
-                <p className="text-sm mt-1" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "13px", marginTop: "4px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
                   64610 Monterrey, Nuevo León
                 </p>
                 <a
                   href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-xs font-semibold tracking-wider"
-                  style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}
+                  style={{ marginTop: "10px", display: "inline-block", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", color: "var(--gold)", fontFamily: "var(--font-sans)", textDecoration: "none" }}
                 >
                   Abrir en Google Maps →
                 </a>
@@ -89,18 +85,18 @@ export default function ContactoPage() {
 
               {/* Horario */}
               <div>
-                <p className="text-xs tracking-widest uppercase font-semibold mb-2" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Horario
                 </p>
-                <div className="space-y-1" style={{ fontFamily: "var(--font-sans)" }}>
-                  {[
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  {([
                     ["Lunes – Viernes", "10:30 – 18:00"],
                     ["Sábado", "11:00 – 16:00"],
                     ["Domingo", "Cerrado"],
-                  ].map(([day, hours]) => (
-                    <div key={day} className="flex justify-between max-w-xs text-sm">
-                      <span style={{ color: "var(--dark)" }}>{day}</span>
-                      <span style={{ color: "var(--mid-gray)" }}>{hours}</span>
+                  ] as const).map(([day, hours]) => (
+                    <div key={day} style={{ display: "flex", justifyContent: "space-between", maxWidth: "280px", fontSize: "14px" }}>
+                      <span style={{ color: "var(--dark)", fontFamily: "var(--font-sans)" }}>{day}</span>
+                      <span style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>{hours}</span>
                     </div>
                   ))}
                 </div>
@@ -108,7 +104,7 @@ export default function ContactoPage() {
             </div>
 
             {/* CTA */}
-            <div className="mt-10">
+            <div style={{ marginTop: "40px" }}>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -121,12 +117,12 @@ export default function ContactoPage() {
             </div>
           </div>
 
-          {/* Google Maps Embed */}
-          <div className="w-full overflow-hidden" style={{ borderRadius: "2px" }}>
+          {/* Right: Google Maps Embed */}
+          <div style={{ overflow: "hidden", borderRadius: "2px", boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3594.0!2d-100.3971!3d25.7309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDQzJzUxLjIiTiAxMDDCsDIzJzUwLjAiVw!5e0!3m2!1ses!2smx!4v1234567890"
               width="100%"
-              height="400"
+              height="440"
               style={{ border: 0, display: "block" }}
               allowFullScreen
               loading="lazy"
@@ -137,24 +133,25 @@ export default function ContactoPage() {
         </div>
       </section>
 
-      {/* WhatsApp CTA strip */}
-      <section className="py-16 px-6 text-center" style={{ background: "var(--dark)" }}>
-        <div className="flex flex-col items-center gap-2 mb-6">
-          <WhatsAppIcon size={36} />
+      {/* ── WA CTA STRIP ────────────────────────────────────── */}
+      <section style={{ padding: "64px 24px", textAlign: "center", background: "var(--dark)" }}>
+        <div style={{ marginBottom: "20px", color: "#25D366" }}>
+          <WhatsAppIcon size={40} />
         </div>
-        <h2 className="text-3xl font-light text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>
+        <h2 style={{ fontSize: "clamp(24px, 3vw, 34px)", fontWeight: 300, color: "white", marginBottom: "12px", fontFamily: "var(--font-heading)" }}>
           La forma más rápida de contactarnos
         </h2>
-        <p className="text-sm mb-8 max-w-sm mx-auto" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
-          Mándanos un mensaje por WhatsApp y te respondemos en minutos. Podemos enviarte fotos, precios y disponibilidad.
+        <p style={{ fontSize: "14px", marginBottom: "32px", maxWidth: "380px", margin: "0 auto 32px", lineHeight: 1.7, color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
+          Mándanos un mensaje y te respondemos en minutos. Podemos enviarte fotos, precios y disponibilidad.
         </p>
         <a
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-whatsapp"
+          style={{ fontSize: "15px" }}
         >
-          <WhatsAppIcon size={16} />
+          <WhatsAppIcon size={18} />
           +52 811 678 7567
         </a>
       </section>

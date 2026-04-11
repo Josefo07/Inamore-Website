@@ -22,33 +22,30 @@ export default function NosotrosPage() {
     <>
       <Header />
 
-      {/* Hero */}
-      <div
-        className="pt-36 pb-20 px-6 text-center"
-        style={{ background: "var(--warm-gray)" }}
-      >
-        <p className="text-xs tracking-[0.3em] uppercase mb-3 font-medium" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      {/* ── HERO ────────────────────────────────────────────── */}
+      <div style={{ paddingTop: "140px", paddingBottom: "80px", paddingLeft: "24px", paddingRight: "24px", textAlign: "center", background: "var(--warm-gray)" }}>
+        <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
           Quiénes somos
         </p>
-        <h1 className="text-5xl md:text-6xl font-light" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+        <h1 style={{ fontSize: "clamp(40px, 6vw, 64px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.1 }}>
           Nosotros
         </h1>
       </div>
 
-      {/* Story */}
-      <section className="py-20 px-6 lg:px-12">
-        <div className="max-w-3xl mx-auto">
-          <div className="divider-gold mb-12">
-            <span className="text-xs tracking-widest px-4" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>InAmore</span>
+      {/* ── STORY ───────────────────────────────────────────── */}
+      <section style={{ padding: "80px 24px" }}>
+        <div style={{ maxWidth: "720px", margin: "0 auto" }}>
+          <div className="divider-gold" style={{ marginBottom: "48px" }}>
+            <span style={{ fontSize: "11px", letterSpacing: "0.2em", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>InAmore</span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-light mb-8 text-center" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+          <h2 style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 300, marginBottom: "32px", textAlign: "center", fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
             El amor merece las mejores joyas
           </h2>
 
-          <div className="space-y-6 text-base leading-relaxed" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "24px", fontSize: "15px", lineHeight: 1.85, color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
             <p>
-              En <strong style={{ color: "var(--dark)" }}>InAmore</strong> nos especializamos en joyería fina para los momentos más significativos de la vida. Desde el anillo de compromiso hasta las argollas que los unirán para siempre, cada pieza está cuidadosamente seleccionada para representar la magnitud de ese amor.
+              En <strong style={{ color: "var(--dark)", fontWeight: 600 }}>InAmore</strong> nos especializamos en joyería fina para los momentos más significativos de la vida. Desde el anillo de compromiso hasta las argollas que los unirán para siempre, cada pieza está cuidadosamente seleccionada para representar la magnitud de ese amor.
             </p>
             <p>
               Nuestra boutique en Cumbres, Monterrey es un espacio pensado para que puedas tomarte el tiempo necesario, explorar diferentes estilos y encontrar la joya que mejor cuente tu historia. Nuestros asesores te acompañan en cada paso, sin presiones.
@@ -58,20 +55,20 @@ export default function NosotrosPage() {
             </p>
           </div>
 
-          <div className="divider-gold mt-12">
-            <span className="text-xs tracking-widest px-4" style={{ color: "var(--gold)", fontFamily: "var(--font-sans)" }}>✦</span>
+          <div className="divider-gold" style={{ marginTop: "48px" }}>
+            <span style={{ fontSize: "12px", color: "var(--gold)" }}>✦</span>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-16 px-6 lg:px-12" style={{ background: "var(--warm-gray)" }}>
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-light text-center mb-14" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+      {/* ── VALUES ──────────────────────────────────────────── */}
+      <section style={{ padding: "64px 24px", background: "var(--warm-gray)" }}>
+        <div style={{ maxWidth: "1024px", margin: "0 auto" }}>
+          <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 300, textAlign: "center", marginBottom: "56px", fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
             Lo que nos define
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "40px" }}>
+            {([
               {
                 symbol: "I",
                 title: "Calidad",
@@ -87,18 +84,15 @@ export default function NosotrosPage() {
                 title: "Confianza",
                 text: "Llevamos años siendo parte de uno de los momentos más importantes de la vida de nuestros clientes. Eso nos compromete.",
               },
-            ].map(({ symbol, title, text }) => (
-              <div key={title} className="text-center">
-                <div
-                  className="text-4xl font-light mb-5"
-                  style={{ fontFamily: "var(--font-heading)", color: "var(--gold)" }}
-                >
+            ] as const).map(({ symbol, title, text }) => (
+              <div key={title} style={{ textAlign: "center" }}>
+                <div style={{ fontSize: "36px", fontWeight: 300, marginBottom: "20px", fontFamily: "var(--font-heading)", color: "var(--gold)" }}>
                   {symbol}
                 </div>
-                <h3 className="text-xl font-light mb-3" style={{ fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+                <h3 style={{ fontSize: "20px", fontWeight: 300, marginBottom: "12px", fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
+                <p style={{ fontSize: "14px", lineHeight: 1.75, color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
                   {text}
                 </p>
               </div>
@@ -107,21 +101,16 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-6 text-center" style={{ background: "var(--dark)" }}>
-        <h2 className="text-3xl font-light text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+      {/* ── CTA ─────────────────────────────────────────────── */}
+      <section style={{ padding: "80px 24px", textAlign: "center", background: "var(--dark)" }}>
+        <h2 style={{ fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 300, color: "white", marginBottom: "16px", fontFamily: "var(--font-heading)" }}>
           Estamos listos para asesorarte
         </h2>
-        <p className="text-sm mb-8 max-w-md mx-auto" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
+        <p style={{ fontSize: "14px", marginBottom: "40px", maxWidth: "400px", margin: "0 auto 40px", lineHeight: 1.7, color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
           Escríbenos por WhatsApp o visítanos en nuestra boutique en Cumbres, Monterrey.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-whatsapp"
-          >
+        <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
             <WhatsAppIcon />
             Escribir por WhatsApp
           </a>

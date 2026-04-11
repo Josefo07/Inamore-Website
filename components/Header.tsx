@@ -9,7 +9,9 @@ import { WHATSAPP_URL } from "@/lib/products";
 
 const navLinks = [
   { href: "/solitarios", label: "Solitarios" },
-  { href: "/argollas", label: "Argollas de Matrimonio" },
+  { href: "/argollas", label: "Argollas" },
+  { href: "/churumbelas", label: "Churumbelas" },
+  { href: "/medallas", label: "Medallas" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];

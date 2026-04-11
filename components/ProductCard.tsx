@@ -91,7 +91,10 @@ export default function ProductCard({ product }: Props) {
       {/* Info */}
       <div style={{ paddingTop: "12px", paddingBottom: "4px" }}>
         <p style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--mid-gray)", fontFamily: "var(--font-sans)", marginBottom: "2px" }}>
-          {product.category === "solitarios" ? "Anillo de Compromiso" : "Argolla de Matrimonio"}
+          {product.category === "solitarios" ? "Anillo de Compromiso"
+            : product.category === "argollas" ? "Argolla de Matrimonio"
+            : product.category === "churumbelas" ? "Churumbela"
+            : "Medalla y Dije"}
         </p>
         <p style={{ fontSize: "15px", fontWeight: 400, color: "var(--dark)", fontFamily: "var(--font-heading)", lineHeight: 1.3 }}>
           {product.name}

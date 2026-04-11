@@ -89,64 +89,131 @@ export default function HomePage() {
       </section>
 
       {/* ── CATEGORY CARDS ───────────────────────────────────────── */}
-      <section style={{ padding: "80px 24px", maxWidth: "1280px", margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: "56px" }}>
-          <p style={{ fontSize: "11px", letterSpacing: "0.25em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+      <section style={{ padding: "80px 24px", maxWidth: "1400px", margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: "60px" }}>
+          <p style={{ fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px", fontWeight: 600, color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
             Nuestras colecciones
           </p>
-          <h2 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, color: "var(--dark)", fontFamily: "var(--font-heading)" }}>
-            Para cada momento
+          <h2 style={{ fontSize: "clamp(30px, 3.5vw, 44px)", fontWeight: 300, color: "var(--dark)", fontFamily: "var(--font-heading)" }}>
+            Elaborados en oro para cada momento
           </h2>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "24px" }}>
-          {/* Solitarios */}
-          <Link href="/solitarios" className="group relative overflow-hidden" style={{ minHeight: "420px", display: "block" }}>
-            <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #F5F0EA 0%, #EDE5D8 100%)" }} />
-            <div className="relative h-full flex flex-col justify-between" style={{ padding: "40px", minHeight: "420px" }}>
+        {/* Row 1: Solitarios (large) + Argollas (large) */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
+
+          {/* SOLITARIOS — cream, ring right */}
+          <Link href="/solitarios" className="group" style={{ position: "relative", display: "block", height: "460px", overflow: "hidden", background: "linear-gradient(135deg, #F8F4EE 0%, #EDE5D8 100%)" }}>
+            {/* Decorative circle */}
+            <div style={{ position: "absolute", right: "-60px", top: "50%", transform: "translateY(-50%)", width: "380px", height: "380px", borderRadius: "50%", background: "rgba(201,168,76,0.07)" }} />
+            {/* Product image */}
+            <div style={{ position: "absolute", right: "0px", bottom: "0px", width: "260px", height: "320px" }}>
+              <Image src="/images/categories/solitario-hero.png" alt="Solitario" fill style={{ objectFit: "contain", objectPosition: "bottom right", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.18))", transition: "transform 0.6s ease", transform: "scale(1)" }} className="group-hover:scale-105" sizes="260px" />
+            </div>
+            {/* Text */}
+            <div style={{ position: "relative", zIndex: 2, padding: "48px 48px", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <p style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 600, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
-                  Colección
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--font-sans)", marginBottom: "16px" }}>
+                  Anillos de Compromiso
                 </p>
-                <h3 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)" }}>
+                <h3 style={{ fontSize: "clamp(36px, 4vw, 52px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.05, marginBottom: "16px" }}>
                   Solitarios
                 </h3>
-                <p style={{ marginTop: "12px", fontSize: "14px", lineHeight: 1.7, maxWidth: "280px", color: "var(--mid-gray)", fontFamily: "var(--font-sans)" }}>
-                  Anillos de compromiso con piedra central. El símbolo eterno de una promesa.
+                <p style={{ fontSize: "14px", lineHeight: 1.75, maxWidth: "240px", color: "#7a6e65", fontFamily: "var(--font-sans)" }}>
+                  El anillo perfecto para el momento más importante. En oro con piedra central.
                 </p>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "32px" }}>
-                <span style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Ver colección
                 </span>
-                <div
-                  className="h-px transition-all duration-300 group-hover:max-w-24"
-                  style={{ background: "var(--gold)", height: "1px", width: "64px" }}
-                />
+                <div style={{ background: "var(--gold)", height: "1px", width: "48px", transition: "width 0.3s ease" }} className="group-hover:w-20" />
               </div>
             </div>
           </Link>
 
-          {/* Argollas */}
-          <Link href="/argollas" className="group relative overflow-hidden" style={{ minHeight: "420px", display: "block" }}>
-            <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #1A1A1A 0%, #2a2015 100%)" }} />
-            <div className="relative h-full flex flex-col justify-between" style={{ padding: "40px", minHeight: "420px" }}>
+          {/* ARGOLLAS — dark, ring centered dramatic */}
+          <Link href="/argollas" className="group" style={{ position: "relative", display: "block", height: "460px", overflow: "hidden", background: "linear-gradient(135deg, #1C1810 0%, #2d2418 60%, #1A1A1A 100%)" }}>
+            {/* Gold glow */}
+            <div style={{ position: "absolute", right: "-20px", top: "50%", transform: "translateY(-50%)", width: "340px", height: "340px", borderRadius: "50%", background: "radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%)" }} />
+            {/* Product image */}
+            <div style={{ position: "absolute", right: "0px", bottom: "0px", width: "260px", height: "300px" }}>
+              <Image src="/images/categories/argolla-hero.png" alt="Argolla" fill style={{ objectFit: "contain", objectPosition: "bottom right", filter: "drop-shadow(0 20px 50px rgba(201,168,76,0.2))", transition: "transform 0.6s ease" }} className="group-hover:scale-105" sizes="260px" />
+            </div>
+            {/* Text */}
+            <div style={{ position: "relative", zIndex: 2, padding: "48px 48px", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <p style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 600, marginBottom: "8px", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
-                  Colección
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--font-sans)", marginBottom: "16px" }}>
+                  Para el Gran Día
                 </p>
-                <h3 style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "white" }}>
+                <h3 style={{ fontSize: "clamp(36px, 4vw, 52px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "white", lineHeight: 1.05, marginBottom: "16px" }}>
                   Argollas de<br />Matrimonio
                 </h3>
-                <p style={{ marginTop: "12px", fontSize: "14px", lineHeight: 1.7, maxWidth: "280px", color: "rgba(255,255,255,0.5)", fontFamily: "var(--font-sans)" }}>
-                  Argollas, churumbelas y bandas en oro. Unidos por siempre.
+                <p style={{ fontSize: "14px", lineHeight: 1.75, maxWidth: "240px", color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-sans)" }}>
+                  Argollas y churumbelas elaboradas en oro. El símbolo de la unión eterna.
                 </p>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "32px" }}>
-                <span style={{ fontSize: "13px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
                   Ver colección
                 </span>
-                <div style={{ background: "var(--gold)", height: "1px", width: "64px" }} />
+                <div style={{ background: "var(--gold)", height: "1px", width: "48px" }} />
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        {/* Row 2: Churumbela + Medalla (smaller) */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+
+          {/* CHURUMBELA — rose/warm */}
+          <Link href="/argollas" className="group" style={{ position: "relative", display: "block", height: "300px", overflow: "hidden", background: "linear-gradient(135deg, #F0EAE4 0%, #E8DFDA 100%)" }}>
+            <div style={{ position: "absolute", right: "-20px", bottom: "0", width: "220px", height: "260px" }}>
+              <Image src="/images/categories/churumbela-hero.png" alt="Churumbela" fill style={{ objectFit: "contain", objectPosition: "bottom right", filter: "drop-shadow(0 12px 30px rgba(0,0,0,0.15))", transition: "transform 0.6s ease" }} className="group-hover:scale-105" sizes="220px" />
+            </div>
+            <div style={{ position: "relative", zIndex: 2, padding: "40px", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <div>
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--font-sans)", marginBottom: "10px" }}>
+                  Clásico Mexicano
+                </p>
+                <h3 style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "var(--dark)", lineHeight: 1.1 }}>
+                  Churumbelas
+                </h3>
+                <p style={{ marginTop: "10px", fontSize: "13px", lineHeight: 1.7, maxWidth: "200px", color: "#7a6e65", fontFamily: "var(--font-sans)" }}>
+                  Bandas lisas o con detalle, en oro amarillo, blanco y bicolor.
+                </p>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                  Ver modelos
+                </span>
+                <div style={{ background: "var(--gold)", height: "1px", width: "36px" }} />
+              </div>
+            </div>
+          </Link>
+
+          {/* MEDALLA Y DIJE — deep dark */}
+          <Link href="/argollas" className="group" style={{ position: "relative", display: "block", height: "300px", overflow: "hidden", background: "linear-gradient(135deg, #252520 0%, #1A1A16 100%)" }}>
+            <div style={{ position: "absolute", right: "-10px", bottom: "0", width: "200px", height: "250px" }}>
+              <Image src="/images/categories/medalla-hero.png" alt="Medalla y Dije" fill style={{ objectFit: "contain", objectPosition: "bottom right", filter: "drop-shadow(0 12px 30px rgba(201,168,76,0.25))", transition: "transform 0.6s ease" }} className="group-hover:scale-105" sizes="200px" />
+            </div>
+            <div style={{ position: "relative", zIndex: 2, padding: "40px", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <div>
+                <p style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700, color: "var(--gold)", fontFamily: "var(--font-sans)", marginBottom: "10px" }}>
+                  Joyas especiales
+                </p>
+                <h3 style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: 300, fontFamily: "var(--font-heading)", color: "white", lineHeight: 1.1 }}>
+                  Medallas y Dijes
+                </h3>
+                <p style={{ marginTop: "10px", fontSize: "13px", lineHeight: 1.7, maxWidth: "200px", color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-sans)" }}>
+                  Piezas únicas en oro para regalar o coleccionar.
+                </p>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontFamily: "var(--font-sans)" }}>
+                  Ver modelos
+                </span>
+                <div style={{ background: "var(--gold)", height: "1px", width: "36px" }} />
               </div>
             </div>
           </Link>
