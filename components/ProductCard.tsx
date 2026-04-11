@@ -17,9 +17,19 @@ interface Props {
   product: Product;
 }
 
+function openWhatsApp(product: Product) {
+  const waLink = `${WHATSAPP_URL}?text=${buildWAMessage(product)}`;
+  window.open(waLink, "_blank", "noopener,noreferrer");
+}
+
 export default function ProductCard({ product }: Props) {
   const [hovered, setHovered] = useState(false);
-  const waLink = `${WHATSAPP_URL}?text=${buildWAMessage(product)}`;
+
+  const handleCotizar = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openWhatsApp(product);
+  };
 
   return (
     <div
@@ -74,17 +84,14 @@ export default function ProductCard({ product }: Props) {
             transition: "opacity 0.3s ease",
           }}
         >
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={handleCotizar}
             className="btn-whatsapp"
-            style={{ padding: "10px 14px", fontSize: "11px", width: "100%", justifyContent: "center" }}
-            onClick={(e) => e.stopPropagation()}
+            style={{ padding: "10px 14px", fontSize: "11px", width: "100%", justifyContent: "center", border: "none", cursor: "pointer" }}
           >
             <WhatsAppIcon />
             Consultar precio
-          </a>
+          </button>
         </div>
       </div>
 
@@ -99,15 +106,13 @@ export default function ProductCard({ product }: Props) {
         <p style={{ fontSize: "15px", fontWeight: 400, color: "var(--dark)", fontFamily: "var(--font-heading)", lineHeight: 1.3 }}>
           {product.name}
         </p>
-        <a
-          href={waLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ marginTop: "6px", fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)", display: "inline-flex", alignItems: "center", gap: "5px", textDecoration: "none" }}
+        <button
+          onClick={handleCotizar}
+          style={{ marginTop: "6px", fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", color: "var(--gold)", fontFamily: "var(--font-sans)", display: "inline-flex", alignItems: "center", gap: "5px", background: "none", border: "none", padding: 0, cursor: "pointer" }}
         >
           <WhatsAppIcon />
           Consultar precio
-        </a>
+        </button>
       </div>
     </div>
   );
